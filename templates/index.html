@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Spam Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+        .box {
+            width: 520px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #999;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 10px;
+            font-size: 15px;
+            resize: vertical;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+        .spam {
+            background: #ffe4e4;
+            border: 1px solid #ff4d4d;
+        }
+        .normal {
+            background: #eaffea;
+            border: 1px solid #33cc33;
+        }
+        .score-box {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f7f7f7;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .score-bar {
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #33cc33, #ffcc00, #ff3333);
+        }
+        .highlight {
+            background: yellow;
+            font-weight: bold;
+        }
+        .matched-words {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+        .matched-words span {
+            display: inline-block;
+            background: #ffeab0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin: 2px;
+        }
+        .email-preview {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            background: #fafafa;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Spam Email Detector</h2>
+
+        <form method="POST">
+            <textarea name="email" placeholder="Type your email here...">{{ email_text }}</textarea>
+            <button type="submit">Check</button>
+        </form>
+
+        {% if result %}
+            <div class="result {% if 'SPAM' in result %}spam{% else %}normal{% endif %}">
+                <strong>{{ result }}</strong>
+            </div>
+
+            {% if spam_score is not none %}
+            <div class="score-box">
+                <strong>Spam Score:</strong> {{ spam_score }}/100
+                <div class="score-bar">
+                    <div class="score-fill" style="width: {{ spam_score }}%;"></div>
+                </div>
+
+                {% if matched_words %}
+                    <div class="matched-words">
+                        Suspicious words:
+                        {% for w in matched_words %}
+                            <span>{{ w }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="email-preview">
+                <strong>Email with highlights:</strong><br><br>
+                {% if highlighted_email %}
+                    {{ highlighted_email|safe }}
+                {% else %}
+                    {{ email_text }}
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
